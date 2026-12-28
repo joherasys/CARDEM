@@ -9,7 +9,7 @@
 #define HERO_H 150
 static const struct { float x, y, px, py, cx, cy, bx, by, dx, dy; int bub; } at[SEATS] = {
     /* portrait     plate       cards       bet         button */
-    {800, 655,    800, 763,   800, 655,   800, 548,   948, 606, 0},
+    {800, 655,    800, 763,   800, 655,   800, 545,   948, 606, 0},
     {262, 590,    262, 662,   392, 560,   482, 492,   392, 640, 0},
     {222, 222,    222, 294,   352, 262,   470, 312,   330, 356, 0},
     {760, 72,     760, 142,   885, 118,   760, 208,   655, 150, 1},
@@ -480,7 +480,7 @@ static void draw_seat(int i)
     plate(at[i].px, at[i].py, i == HUMAN ? 190 : 150, i == HUMAN ? "You" : cast[s->who].name, sub, turn || (s->lit && between), al);
     if (now < s->label_until) {
         bool strong = strchr("BRA", s->label[0]) && s->label[1] != 'i';
-        pill(at[i].px, i == HUMAN ? 557 + 0 : at[i].py + 40, s->label, strong ? 0xff8a5c14 : 0xe0202329, 0xffffffff, 1);
+        pill(at[i].px, at[i].py + 40, s->label, strong ? 0xff8a5c14 : 0xe0202329, 0xffffffff, 1);
     }
 }
 
@@ -596,7 +596,7 @@ void poker_draw(void)
     }
     for (int i = 0; i < SEATS; i++) if (seat[i].bet > 0) {
         draw_chips(seat[i].bet, at[i].bx, at[i].by, 36);
-        text(F_UIB, 16, at[i].bx + (i == HUMAN ? 0 : 0), at[i].by + 34, CENTER, 0xffffffff, amt(seat[i].bet));
+        text(F_UIB, 16, at[i].bx, at[i].by + (i == HUMAN ? 29 : 34), CENTER, 0xffffffff, amt(seat[i].bet));
     }
     for (int i = 1; i < SEATS; i++) { cards_of(i); draw_seat(i); }
     cards_of(HUMAN);
